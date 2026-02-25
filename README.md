@@ -1,19 +1,58 @@
-# RedM Server Economic System Structure
+# 🐺 LXR Economy System — The Land of Wolves
+
+```
+    ██╗     ██╗  ██╗██████╗        ██████╗ ██████╗ ██████╗ ███████╗
+    ██║     ╚██╗██╔╝██╔══██╗      ██╔════╝██╔═══██╗██╔══██╗██╔════╝
+    ██║      ╚███╔╝ ██████╔╝█████╗██║     ██║   ██║██████╔╝█████╗
+    ██║      ██╔██╗ ██╔══██╗╚════╝██║     ██║   ██║██╔══██╗██╔══╝
+    ███████╗██╔╝ ██╗██║  ██║      ╚██████╗╚██████╔╝██║  ██║███████╗
+    ╚══════╝╚═╝  ╚═╝╚═╝  ╚═╝       ╚═════╝ ╚═════╝ ╚═╝  ╚═╝╚══════╝
+```
 
 ![Version](https://img.shields.io/badge/version-1.0.0-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
+![Framework](https://img.shields.io/badge/framework-LXR--Core%20%7C%20RSG--Core%20%7C%20VORP-orange)
+![Server](https://img.shields.io/badge/server-wolves.land-darkred)
 
-A comprehensive economic framework for RedM servers featuring USD currency, precious metals, and a complete resource-based economy.
+> **🐺 The Land of Wolves** — Georgian RP 🇬🇪 | მგლების მიწა - რჩეულთა ადგილი!  
+> *ისტორია ცოცხლდება აქ! (History Lives Here!)*
 
-## 📝 Overview
+A production-grade, 25-component economic framework for RedM servers built to the **wolves.land / LXR codebase standard**.  
+Covers USD currency, precious metals, banking, mining, trading, property, government, crafting, stock markets, insurance, and more — with full multi-framework support.
 
-This repository provides the complete structure and implementation details for an advanced RedM server economic system. It creates a realistic, immersive economy with USD as the primary currency while integrating gold, silver, and other minerals as valuable commodities that can be mined, traded, and used for crafting.
+---
 
-<p align="center">
-  <img src="https://via.placeholder.com/800x400?text=RedM+Economic+System" alt="Economic System Banner" width="800">
-</p>
+```
+═══════════════════════════════════════════════════════════════════════════════
+SERVER INFORMATION
+═══════════════════════════════════════════════════════════════════════════════
+
+Server:      The Land of Wolves 🐺
+Tagline:     Georgian RP 🇬🇪 | მგლების მიწა - რჩეულთა ადგილი!
+Type:        Serious Hardcore Roleplay
+Access:      Discord & Whitelisted
+
+Developer:   iBoss21 / The Lux Empire
+Website:     https://www.wolves.land
+Discord:     https://discord.gg/CrKcWdfd3A
+GitHub:      https://github.com/iBoss21
+Store:       https://theluxempire.tebex.io
+
+═══════════════════════════════════════════════════════════════════════════════
+```
 
 ## ✨ Features
+
+### Framework Support (Multi-Framework)
+| Framework | Status |
+|-----------|--------|
+| **LXR-Core** | ✅ Primary |
+| **RSG-Core** | ✅ Primary |
+| **VORP Core** | ✅ Supported |
+| RedEM:RP | ⚡ Optional |
+| QBR-Core | ⚡ Optional |
+| QR-Core | ⚡ Optional |
+| Standalone | 🔄 Fallback |
 
 ### Currency System
 - USD as primary currency with denominations from cents to $100 bills
@@ -86,48 +125,43 @@ The system consists of 25 interconnected economic components:
 24. Economic Influence of Player Actions
 25. Complete Economic Data Flow & Server Integration
 
-## 📋 Implementation
-
-The repository is structured as follows:
+## 📋 Resource Structure
 
 ```
-RedM-Server-Economic-System-Structure/
-├── client/                 # Client-side scripts
-├── server/                 # Server-side scripts
-├── shared/                 # Shared scripts
-├── database/               # Database scripts
-├── docs/                   # Documentation
-├── fxmanifest.lua          # Resource manifest
-├── README.md               # Main README file
-└── LICENSE.md              # License file
+lxr-economy/
+├── client/
+│   └── main.lua            # Client-side interactions, HUD, menus
+├── server/
+│   └── main.lua            # Server-side handlers, price engine, persistence
+├── shared/
+│   ├── framework.lua       # Multi-framework auto-detection & bridge
+│   └── locale.lua          # English & Georgian localisation strings
+├── charts/                 # ASCII design charts for all 25 subsystems
+├── config.lua              # Master configuration (all 25 systems)
+├── fxmanifest.lua          # FiveM/RedM resource manifest
+└── README.md               # This file
 ```
 
 ## 🔧 Installation
 
-1. Clone this repository to your server resources directory
+1. Clone this repository into your server resources directory and **rename the folder** to `lxr-economy`
 ```bash
-git clone https://github.com/iboss21/RedM-Server-Economic-System-Structure.git
+git clone https://github.com/iboss21/RedM-Server-Economic-System-Structure.git lxr-economy
 ```
 
-2. Set up the database using the provided SQL scripts
-```bash
-mysql -u username -p dbname < database/setup.sql
-```
-
-3. Configure the settings in the config files
+2. Open `config.lua` and set your framework (or leave as `'auto'` for auto-detection):
 ```lua
--- Example configuration
-Config.StartingCash = 50
-Config.BankInterestRate = 0.02
-Config.TaxRate = 0.05
+Config.Framework = 'auto' -- or 'lxr-core', 'rsg-core', 'vorp_core', etc.
 ```
 
-4. Add the resource to your server.cfg
+3. Adjust starting cash, tax rates, commodity prices, and any other values in `config.lua`
+
+4. Add the resource to your `server.cfg`
 ```
-ensure RedM-Server-Economic-System-Structure
+ensure lxr-economy
 ```
 
-5. Start your server and enjoy a comprehensive economic system
+5. Start your server — the boot banner confirms successful load
 
 ## 📚 Documentation
 
@@ -155,12 +189,20 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE.md) f
 
 ## 📞 Contact
 
-iboss21 - [@iboss21](https://github.com/iboss21)
+**iBoss21 / The Lux Empire**
+
+| | |
+|---|---|
+| 🌐 Website | [wolves.land](https://www.wolves.land) |
+| 💬 Discord | [discord.gg/CrKcWdfd3A](https://discord.gg/CrKcWdfd3A) |
+| 🐙 GitHub | [@iboss21](https://github.com/iboss21) |
+| 🛒 Store | [theluxempire.tebex.io](https://theluxempire.tebex.io) |
 
 Project Link: [https://github.com/iboss21/RedM-Server-Economic-System-Structure](https://github.com/iboss21/RedM-Server-Economic-System-Structure)
 
 ---
 
 <p align="center">
-  Made with ❤️ for the RedM community
+  🐺 <strong>wolves.land</strong> — The Land of Wolves<br>
+  <em>© 2026 iBoss21 / The Lux Empire | All Rights Reserved</em>
 </p>
